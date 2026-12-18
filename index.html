@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Green Acre Farm</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#fff;--bg2:#f5f5f7;--fg:#1d1d1f;--mut:#6e6e73;--bl:#0066cc;--ln:#d2d2d7;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--bg2:#161617;--fg:#f5f5f7;--mut:#a1a1a6;--bl:#2997ff;--ln:#424245;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#000;--bg2:#161617;--fg:#f5f5f7;--mut:#a1a1a6;--bl:#2997ff;--ln:#424245;color-scheme:dark}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 48px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.47 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;height:48px;display:flex;align-items:center;gap:22px;padding:0 max(16px,calc((100% - 1024px)/2));background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:saturate(180%) blur(20px);font-size:12px;overflow-x:auto;white-space:nowrap}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:19;background:var(--bg)}
+nav a{color:var(--fg);text-decoration:none;opacity:.85}nav a:hover{opacity:1}nav b{font-size:15px}
+a.l{color:var(--bl);text-decoration:none;cursor:pointer}a.l:hover{text-decoration:underline}a.l::after{content:" ›"}
+.hero{text-align:center;padding:72px 16px 48px;background:var(--bg2)}
+h1{font-size:clamp(36px,7vw,64px);line-height:1.07;letter-spacing:-.02em;margin:0 0 8px;font-weight:600}
+h2{font-size:clamp(28px,4.5vw,44px);line-height:1.1;letter-spacing:-.015em;margin:0 0 6px;font-weight:600}
+.sub{font-size:clamp(19px,2.6vw,26px);color:var(--mut);margin:0 0 16px}
+.big{font-size:clamp(90px,16vw,170px);line-height:1.1;display:block}
+.btn{display:inline-block;background:var(--bl);color:#fff;border:0;border-radius:980px;padding:9px 20px;font:inherit;font-size:15px;cursor:pointer;text-decoration:none;margin:4px}
+.btn.o{background:none;color:var(--bl);box-shadow:inset 0 0 0 1px var(--bl)}.btn.r{background:#d70015}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:12px;max-width:1280px;margin:0 auto}
+@media(max-width:700px){.grid{grid-template-columns:1fr}}
+.tile{background:var(--bg2);border-radius:20px;text-align:center;padding:44px 16px 24px;min-height:400px;overflow:hidden}
+.tile.dk{background:#000;color:#f5f5f7}.tile.dk .sub{color:#a1a1a6}.tile.dk a.l{color:#2997ff}
+.tile img,.pimg{width:100%;max-height:240px;object-fit:cover;border-radius:14px;margin-top:10px}
+.tile .big{font-size:110px}
+.wrap{max-width:1024px;margin:0 auto;padding:0 16px}
+.pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:16px 0 40px}
+.card{background:var(--bg2);border-radius:18px;padding:22px;text-align:center}.card h3{margin:6px 0 0;font-size:21px}.card p{margin:2px 0 10px;color:var(--mut);font-size:14px}
+.card .emo{font-size:56px;display:block}.card img{width:100%;height:150px;object-fit:cover;border-radius:12px}
+#stk .card img{height:200px}
+.price{font-size:19px;font-weight:600;margin:6px 0}
+input,select,textarea{width:100%;font:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--ln);border-radius:10px;background:var(--bg);color:var(--fg);margin:3px 0 10px}
+label{font-size:13px;color:var(--mut);display:block;text-align:left}
+.form{max-width:480px;margin:0 auto;text-align:left}
+footer{background:var(--bg2);color:var(--mut);font-size:12px;padding:24px max(16px,calc((100% - 1024px)/2));margin-top:40px}footer a{color:var(--mut)}
+#modal{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.45);padding:16px}
+#modal.on{display:flex}#modal>div{background:var(--bg);border-radius:20px;padding:26px;width:min(440px,100%);max-height:90vh;overflow:auto}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:10px 18px;border-radius:980px;font-size:14px;z-index:60;display:none}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0}.tabs button{border:0;border-radius:980px;padding:8px 16px;background:var(--bg2);color:var(--fg);font:inherit;font-size:14px;cursor:pointer}.tabs .on{background:var(--bl);color:#fff}
+.row{background:var(--bg2);border-radius:16px;padding:16px;margin:10px 0}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0 12px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.stats div{background:var(--bg2);border-radius:16px;padding:16px}.stats b{font-size:30px;display:block}
+.thumb{width:72px;height:72px;border-radius:12px;object-fit:cover;background:var(--ln);display:inline-block;vertical-align:middle;margin-right:8px;font-size:40px;text-align:center;line-height:72px}
+.mut{color:var(--mut);font-size:14px}
+</style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.js"></script></head><body>
+<nav id="nav"></nav><main id="app"></main>
+<footer id="ft" style="user-select:none">Green Acre Farm · Prices in KES</footer>
+<div id="modal"></div><div id="toast"></div>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const kes=n=>'KES '+Number(n||0).toLocaleString('en-KE');
+const A=[['puppies','Puppies','🐶','Small paws. Big love.',15000,'Vaccinated, dewormed and raised around children. Playful, trained to the basics and ready for a family.'],
+['huskies','Huskies','🐺','Striking. Spirited. Unforgettable.',60000,'Blue and amber-eyed pedigree huskies. Energetic and affectionate, they thrive with space and daily exercise.'],
+['goats','Goats','🐐','Hardy. Gentle. Productive.',12000,'Healthy dairy and meat goats, well suited to small and large farms alike.'],
+['hens','Hens','🐔','Free-range and farm fresh.',800,'Laying hens and broilers raised on open pasture with natural feed.'],
+['turkeys','Turkeys','🦃','Raised with room to roam.',5000,'Strong, healthy turkeys for breeding, the table or the festive season.'],
+['ducks','Ducks','🦆','Waddle in. Lay more.',900,'Hardy ducks that lay well, forage happily and love a pond.'],
+['rabbits','Rabbits','🐇','Quick to grow. Easy to keep.',1500,'Healthy breeding rabbits and young stock for pets or meat.']];
+const P=[['hens','Hen Eggs','tray of 30',500,'🥚'],['turkeys','Turkey Eggs','dozen',900,'🥚'],['ducks','Duck Eggs','dozen',600,'🥚'],['goats','Goat Milk','litre',150,'🥛'],
+['goats','Goat Meat','kg',800,'🥩'],['hens','Chicken Meat','kg',700,'🍗'],['turkeys','Turkey Meat','kg',900,'🥩'],['ducks','Duck Meat','kg',850,'🥩'],['rabbits','Rabbit Meat','kg',900,'🥩']];
+const SK={puppies:[['Male','Male puppy · 8 weeks',15000],['Female','Female puppy · 8 weeks',17000],['Male','Male puppy · 10 weeks',16000]],huskies:[['Blue eyes','Blue-eyed husky puppy',70000],['Amber eyes','Amber-eyed husky puppy',60000],['Adult','Adult husky',90000]],goats:[['Kids','Young kid',6000],['Does','Dairy doe',20000],['Bucks','Breeding buck',25000],['Meat goats','Meat goat',14000]],hens:[['Chicks','Day-old chick',100],['Pullets','Pullet (young hen)',600],['Hens','Mature hen',900],['Cockerels','Male hen / cockerel',1000],['Laying hens','Laying hen',1100],['Meat birds','Broiler for meat',1200]],turkeys:[['Poults','Turkey poult',1500],['Hens','Female turkey',6000],['Toms','Male turkey (tom)',8000],['Meat birds','Turkey for meat',7000]],ducks:[['Ducklings','Duckling',400],['Laying ducks','Laying duck',1100],['Drakes','Male duck (drake)',1200],['Meat birds','Duck for meat',1000]],rabbits:[['Kits','Young rabbit (kit)',800],['Does','Breeding doe',2500],['Bucks','Breeding buck',2500],['Meat rabbits','Rabbit for meat',1800]]};
+const defS=()=>Object.entries(SK).flatMap(([aid,l])=>l.map((s,i)=>({id:'s'+aid+i,aid,cat:s[0],name:s[1],price:s[2],emoji:A.find(a=>a[0]===aid)[2],desc:'Healthy and farm raised.',img:''})));
+const defC=()=>({stock:defS(),animals:A.map(a=>({id:a[0],name:a[1],emoji:a[2],tag:a[3],price:a[4],desc:a[5],img:''})),products:P.map((p,i)=>({id:'p'+i,aid:p[0],name:p[1],unit:p[2],price:p[3],emoji:p[4],desc:'Fresh from our farm.',img:''}))});
+const SB=supabase.createClient('https://xafyjkxctiznugqrpaqq.supabase.co','sb_publishable_KrkzbVU5ACJ8TAioR_0AFw_5T2naUMF');let C=defC(),orders=[],enq=[],admin=false,T='orders',cur=null,authMsg='';
+const ls=(k,v)=>{try{return v===undefined?JSON.parse(localStorage.getItem(k)):localStorage.setItem(k,JSON.stringify(v))}catch{return null}};
+const lc=ls('catalog');if(lc&&lc.animals)C=lc;if(!C.stock)C.stock=defS();orders=ls('orders')||[];enq=ls('enq')||[];
+const toast=m=>{const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display='none',2600)};
+const modal=h=>{const m=$('#modal');m.innerHTML=h?'<div>'+h+'</div>':'';m.classList.toggle('on',!!h)};
+const pic=(o,c)=>o.img?`<img class="${c||''}" alt="${esc(o.name)}" src="${esc(o.img)}">`:`<span class="big">${esc(o.emoji)}</span>`;
+const AN=id=>C.animals.find(a=>a.id===id);
+function nav(){$('#nav').innerHTML='<a href="#"><b>🌾 Green Acre</b></a>'+C.animals.map(a=>`<a href="#a-${esc(a.id)}">${esc(a.name)}</a>`).join('')+'<a href="#contact">Contact</a>'}
+function prodCard(p){return `<div class="card">${p.img?`<img alt="" src="${esc(p.img)}">`:`<span class="emo">${esc(p.emoji)}</span>`}<h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p><div class="price">${kes(p.price)} <span class="mut">/ ${esc(p.unit)}</span></div><button class="btn" data-act="order" data-o="p:${p.id}">Order</button></div>`}
+function enqForm(about){return `<div class="form"><label>Your name<input id="en"></label><label>Phone or email<input id="ep"></label><label>Message<textarea id="em" rows="3" placeholder="Ask us anything"></textarea></label><input type="hidden" id="ea" value="${esc(about||'General')}"><button class="btn" data-act="enquire">Send enquiry</button></div>`}
+function home(){return `<section class="hero"><h1>Fresh from the farm.</h1><p class="sub">Healthy animals. Farm-fresh eggs, milk and meat.</p><a class="btn" href="#contact">Enquire</a><a class="btn o" href="#a-hens">Shop hens</a></section>
+<div class="grid">${C.animals.map((a,i)=>`<div class="tile ${i%3==0||i%3==3?'dk':''}"><h2>${esc(a.name)}</h2><p class="sub">${esc(a.tag)}</p><a class="l" href="#a-${esc(a.id)}">Learn more</a>&nbsp;&nbsp;<a class="l" data-act="order" data-o="a:${a.id}">Buy</a>${pic(a,'')}</div>`).join('')}</div>
+<div class="wrap"><h2 style="text-align:center;margin-top:48px">Eggs, milk &amp; meat.</h2><p class="sub" style="text-align:center">Straight from our farm to your table.</p><div class="pg">${C.products.map(prodCard).join('')}</div></div>
+<section class="hero" id="contact"><h2>Get in touch.</h2><p class="sub">Questions about an animal or an order? Send us a note.</p>${enqForm()}</section>`}
+function stockSec(id){const s=C.stock.filter(x=>x.aid===id);if(!s.length)return '';const cats=[...new Set(s.map(x=>x.cat))];
+return `<h2 style="margin-top:40px">Available now.</h2><div class="tabs" id="chips"><button class="on" data-flt="">All</button>${cats.map(c=>`<button data-flt="${esc(c)}">${esc(c)}</button>`).join('')}</div><div class="pg" id="stk">${s.map(x=>`<div class="card" data-cat="${esc(x.cat)}">${x.img?`<img alt="${esc(x.name)}" src="${esc(x.img)}">`:`<span class="emo">${esc(x.emoji)}</span>`}<h3>${esc(x.name)}</h3><p>${esc(x.cat)}${x.desc?' · '+esc(x.desc):''}</p><div class="price">${kes(x.price)}</div><button class="btn" data-act="order" data-o="s:${esc(x.id)}">Order</button></div>`).join('')}</div>`}
+function animal(id){const a=AN(id);if(!a)return '<div class="hero"><h1>Not found</h1><a class="l" href="#">Back home</a></div>';const ps=C.products.filter(p=>p.aid===id);
+return `<section class="hero" style="background:#000;color:#f5f5f7"><h1>${esc(a.name)}</h1><p class="sub">${esc(a.tag)}</p><p style="color:#a1a1a6;margin:0 0 14px">From ${kes(a.price)}</p><button class="btn" data-act="order" data-o="a:${a.id}">Buy</button><a class="btn o" href="#contact-${esc(id)}">Enquire</a>${pic(a,'pimg')}</section>
+<div class="wrap"><h2 style="margin-top:48px">About our ${esc(a.name.toLowerCase())}.</h2><p class="sub">${esc(a.desc)}</p>${stockSec(id)}${ps.length?`<h2 style="margin-top:40px">Products.</h2><div class="pg">${ps.map(prodCard).join('')}</div>`:''}<h2 id="contact-${esc(id)}" style="margin-top:40px">Ask about ${esc(a.name.toLowerCase())}.</h2><div style="margin-bottom:40px">${enqForm(a.name)}</div><a class="l" href="#">All animals</a></div>`}
+const inp=(l,i,k,lab,t)=>`<label>${lab}<input ${t==='n'?'type="number"':''} data-l="${l}" data-i="${i}" data-k="${k}" value="${esc(C[l][i][k])}"></label>`;
+function adminView(){if(!admin)return `<div class="hero"><h1>Admin</h1><p class="sub">Owner sign in</p><div class="form"><label>Email<input id="le" type="email" autocomplete="username"></label><label>Password<input id="lp" type="password" autocomplete="current-password"></label>${authMsg?`<p class="mut">${esc(authMsg)}</p>`:''}<button class="btn" data-act="login">Sign in</button></div></div>`;
+const tabs=[['orders','Orders ('+orders.length+')'],['enq','Enquiries ('+enq.length+')'],['animals','Animals'],['stock','Stock listings'],['products','Products']];
+let b='';
+if(T==='orders')b=orders.map(o=>`<div class="row"><b>${esc(o.item)}</b> × ${esc(o.qty)} · ${kes(o.total)}<div class="mut">${esc(o.name)} · ${esc(o.phone)} · ${new Date(o.ts).toLocaleString()}</div>${o.note?`<div>${esc(o.note)}</div>`:''}<select data-st="${esc(o.id)}" style="width:auto">${['new','confirmed','delivered'].map(s=>`<option ${o.status===s?'selected':''}>${s}</option>`).join('')}</select> <button class="btn r" data-act="del" data-c="orders" data-id="${esc(o.id)}">Delete</button></div>`).join('')||'<p class="mut">No orders yet.</p>';
+if(T==='enq')b=enq.map(o=>`<div class="row"><b>${esc(o.name)}</b> · ${esc(o.contact)} <span class="mut">· about ${esc(o.about)} · ${new Date(o.ts).toLocaleString()}</span><p>${esc(o.msg)}</p><button class="btn r" data-act="del" data-c="enq" data-id="${esc(o.id)}">Delete</button></div>`).join('')||'<p class="mut">No enquiries yet.</p>';
+if(T==='animals')b='<button class="btn" data-act="add" data-l="animals">+ New animal</button>'+C.animals.map((a,i)=>`<div class="row"><div>${a.img?`<img class="thumb" src="${esc(a.img)}">`:`<span class="thumb">${esc(a.emoji)}</span>`}<input type="file" accept="image/*" data-up="animals:${i}" style="width:auto"></div><div class="cols">${inp('animals',i,'name','Name')}${inp('animals',i,'emoji','Emoji')}${inp('animals',i,'price','Price (KES)','n')}${inp('animals',i,'tag','Tagline')}</div>${inp('animals',i,'desc','Description')}<button class="btn r" data-act="rm" data-l="animals" data-i="${i}">Remove</button></div>`).join('');
+if(T==='products')b='<button class="btn" data-act="add" data-l="products">+ New product</button>'+C.products.map((p,i)=>`<div class="row"><div>${p.img?`<img class="thumb" src="${esc(p.img)}">`:`<span class="thumb">${esc(p.emoji)}</span>`}<input type="file" accept="image/*" data-up="products:${i}" style="width:auto"></div><div class="cols">${inp('products',i,'name','Name')}${inp('products',i,'price','Price (KES)','n')}${inp('products',i,'unit','Unit (kg, litre…)')}${inp('products',i,'emoji','Emoji')}<label>Animal<select data-l="products" data-i="${i}" data-k="aid">${C.animals.map(a=>`<option value="${esc(a.id)}" ${a.id===p.aid?'selected':''}>${esc(a.name)}</option>`).join('')}</select></label></div>${inp('products',i,'desc','Description')}<button class="btn r" data-act="rm" data-l="products" data-i="${i}">Remove</button></div>`).join('');
+if(T==='stock')b='<button class="btn" data-act="add" data-l="stock">+ New listing</button>'+C.stock.map((p,i)=>`<div class="row"><div>${p.img?`<img class="thumb" src="${esc(p.img)}">`:`<span class="thumb">${esc(p.emoji)}</span>`}<input type="file" accept="image/*" data-up="stock:${i}" style="width:auto"></div><div class="cols">${inp('stock',i,'name','Name')}${inp('stock',i,'cat','Category')}${inp('stock',i,'price','Price (KES)','n')}${inp('stock',i,'emoji','Emoji')}<label>Animal<select data-l="stock" data-i="${i}" data-k="aid">${C.animals.map(a=>`<option value="${esc(a.id)}" ${a.id===p.aid?'selected':''}>${esc(a.name)}</option>`).join('')}</select></label></div>${inp('stock',i,'desc','Description')}<button class="btn r" data-act="rm" data-l="stock" data-i="${i}">Remove</button></div>`).join('');
+return `<div class="wrap" style="padding-top:32px"><h1 style="font-size:40px">Dashboard <button class="btn o" data-act="logout">Sign out</button></h1><div class="stats"><div><b>${orders.length}</b>Orders</div><div><b>${orders.filter(o=>o.status==='new').length}</b>New orders</div><div><b>${enq.length}</b>Enquiries</div><div><b>${C.animals.length}</b>Animals</div></div><div class="tabs">${tabs.map(t=>`<button class="${T===t[0]?'on':''}" data-tab="${t[0]}">${t[1]}</button>`).join('')}</div>${b}</div>`}
+function render(){nav();const h=location.hash.slice(1);$('#app').innerHTML=h==='admin'?adminView():h.startsWith('a-')?animal(h.slice(2)):home();if(h==='contact')$('#contact')?.scrollIntoView();else if(!h.startsWith('contact-'))scrollTo(0,0)}
+async function saveC(){ls('catalog',C);if(!admin)return;const{error}=await SB.from('site').upsert({id:'catalog',data:C});toast(error?'Could not save: '+error.message:'Saved')}
+async function put(c,o){const t=c==='orders'?'orders':'enquiries';const{id,ts,...r}=o;const{error}=await SB.from(t).insert(r);return !error}
+const find=s=>{const[t,id]=s.split(':');if(t==='s'){const x=C.stock.find(y=>y.id===id);return{label:x.name+' ('+AN(x.aid).name+')',price:x.price,unit:''}}return t==='a'?(a=>({label:a.name+' (live)',price:a.price,unit:''}))(AN(id)):(p=>({label:p.name,price:p.price,unit:p.unit}))(C.products.find(x=>x.id===id))};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-flt]');if(!b)return;document.querySelectorAll('#chips button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('#stk .card').forEach(c=>c.style.display=!b.dataset.flt||c.dataset.cat===b.dataset.flt?'':'none')});
+document.addEventListener('click',async e=>{const t=e.target.closest('[data-act],[data-tab]');if(!t){if(e.target.id==='modal')modal('');return}
+if(t.dataset.tab){T=t.dataset.tab;return render()}const a=t.dataset.act;
+if(a==='close')modal('');
+if(a==='login'){const{error}=await SB.auth.signInWithPassword({email:$('#le').value.trim(),password:$('#lp').value});if(error){authMsg=error.message;return render()}authMsg='';await boot();render()}
+if(a==='logout'){await SB.auth.signOut();admin=false;orders=[];enq=[];location.hash='';render()}
+if(a==='order'){cur=find(t.dataset.o);modal(`<h2 style="font-size:26px">Order</h2><p>${esc(cur.label)} · ${kes(cur.price)}${cur.unit?' / '+esc(cur.unit):''}</p><label>Quantity<input id="oq" type="number" min="1" value="1"></label><label>Your name<input id="on"></label><label>Phone<input id="op" type="tel"></label><label>Note (optional)<input id="ot"></label><button class="btn" data-act="send">Place order</button><button class="btn o" data-act="close">Cancel</button>`)}
+if(a==='send'){const n=$('#on').value.trim(),p=$('#op').value.trim(),q=Math.max(1,+$('#oq').value||1);if(!n||!p)return toast('Please add your name and phone');
+const o={id:'o'+Date.now(),item:cur.label,qty:q,total:q*cur.price,name:n,phone:p,note:$('#ot').value,status:'new',ts:Date.now()};const ok=await put('orders',o);if(!ok)return toast('Could not send your order. Please try again.');modal(`<h2 style="font-size:26px">Thank you, ${esc(n)}.</h2><p>We’ve received your order for ${esc(cur.label)} (${kes(o.total)}) and will call you on ${esc(p)} to confirm.</p>${ok?'':'<p class="mut">Demo mode: this order was saved in your browser only.</p>'}<button class="btn" data-act="close">Done</button>`)}
+if(a==='enquire'){const n=$('#en').value.trim(),c=$('#ep').value.trim(),m=$('#em').value.trim();if(!n||!c||!m)return toast('Please fill in all fields');
+const ok=await put('enq',{id:'e'+Date.now(),name:n,contact:c,msg:m,about:$('#ea').value,ts:Date.now()});['#en','#ep','#em'].forEach(s=>$(s).value='');toast(ok?'Enquiry sent. We’ll be in touch!':'Could not send. Please try again.')}
+if(a==='add'){const l=t.dataset.l;C[l].unshift(l==='animals'?{id:'x'+Date.now(),name:'New animal',emoji:'🐾',tag:'Tagline',price:0,desc:'Describe this animal.',img:''}:l==='stock'?{id:'s'+Date.now(),aid:C.animals[0].id,cat:'Category',name:'New listing',price:0,emoji:'🐾',desc:'',img:''}:{id:'p'+Date.now(),aid:C.animals[0].id,name:'New product',unit:'kg',price:0,emoji:'📦',desc:'',img:''});await saveC();render()}
+if(a==='rm'){C[t.dataset.l].splice(+t.dataset.i,1);await saveC();render()}
+if(a==='del'){const c=t.dataset.c,id=t.dataset.id;const{error}=await SB.from(c==='orders'?'orders':'enquiries').delete().eq('id',id);if(error)return toast('Could not delete');const arr=(c==='orders'?orders:enq);arr.splice(arr.findIndex(x=>x.id===id),1);render()}});
+document.addEventListener('change',async e=>{const t=e.target;
+if(t.dataset.k){const o=C[t.dataset.l][+t.dataset.i];o[t.dataset.k]=t.type==='number'?+t.value:t.value;await saveC();if(t.dataset.k==='name'||t.dataset.k==='emoji'||t.dataset.k==='img')render()}
+if(t.dataset.st){const o=orders.find(x=>x.id===t.dataset.st);o.status=t.value;const{error}=await SB.from('orders').update({status:t.value}).eq('id',o.id);toast(error?'Could not update':'Status updated')}
+if(t.dataset.up){const[l,i]=t.dataset.up.split(':'),f=t.files[0];if(!f)return;
+try{toast('Uploading…');const path=l+'/'+Date.now()+'-'+f.name.replace(/[^\w.]/g,'_');const{error}=await SB.storage.from('pictures').upload(path,f);if(error)throw error;C[l][+i].img=SB.storage.from('pictures').getPublicUrl(path).data.publicUrl;await saveC();render()}catch{toast('Upload failed')}}});
+let fc=0,ft;$('#ft').addEventListener('click',()=>{fc++;clearTimeout(ft);ft=setTimeout(()=>fc=0,2500);if(fc>=5){fc=0;location.hash='admin'}});
+addEventListener('hashchange',render);render();
+async function boot(){const{data:{session}}=await SB.auth.getSession();admin=!!session;
+const s=await SB.from('site').select('data').eq('id','catalog').maybeSingle();if(s.data&&s.data.data&&s.data.data.animals){C=s.data.data;if(!C.stock)C.stock=defS();ls('catalog',C)}
+if(admin){const o=await SB.from('orders').select('*').order('created_at',{ascending:false});orders=(o.data||[]).map(r=>({...r,ts:Date.parse(r.created_at)}));const e=await SB.from('enquiries').select('*').order('created_at',{ascending:false});enq=(e.data||[]).map(r=>({...r,ts:Date.parse(r.created_at)}))}}
+boot().then(render).catch(render);
+</script></body></html>
